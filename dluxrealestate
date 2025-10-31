@@ -1,0 +1,101 @@
+// Proyecto D'LUX REAL ESTATE - Next.js + Tailwind CSS
+// Modo oscuro/claro, panel admin con contraseña 'Abril1823'
+// Autor: Daniel Lux O'M
+
+import React, { useState } from 'react';
+import { Sun, Moon, Instagram, Facebook, Youtube, Phone, Home, LogIn } from 'lucide-react';
+
+export default function HomePage() {
+  const [darkMode, setDarkMode] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [password, setPassword] = useState('');
+
+  const handleLogin = () => {
+    if (password === 'Abril1823') {
+      setIsAuthenticated(true);
+    } else {
+      alert('Contraseña incorrecta');
+    }
+  };
+
+  return (
+    <div className={darkMode ? 'bg-black text-white min-h-screen' : 'bg-white text-black min-h-screen'}>
+      {/* Encabezado */}
+      <header className="flex justify-between items-center p-4 shadow-md">
+        <h1 className="text-2xl font-bold text-gold-500">D'LUX REAL ESTATE</h1>
+        <div className="flex gap-4 items-center">
+          <button onClick={() => setDarkMode(!darkMode)}>
+            {darkMode ? <Sun /> : <Moon />}
+          </button>
+          <a href="https://www.instagram.com/d_lux_real_estate?igsh=MWZhaThkbHh6N3Rnaw==" target="_blank"><Instagram /></a>
+          <a href="https://www.facebook.com/share/1BMtrbWpjb/" target="_blank"><Facebook /></a>
+          <a href="https://youtube.com/@daniel-oj7mi?si=C5U6CpNAg1veI11A" target="_blank"><Youtube /></a>
+        </div>
+      </header>
+
+      {/* Portada principal */}
+      <section className="text-center py-20 bg-gradient-to-b from-gray-900 to-black">
+        <h2 className="text-4xl font-bold mb-4">Tu nuevo hogar comienza con D'LUX Real Estate</h2>
+        <p className="text-lg mb-6">Elegancia, confianza y valor en cada inversión</p>
+        <a href="#desarrollos" className="bg-gold-500 text-black px-6 py-3 rounded-xl font-semibold">Ver desarrollos</a>
+      </section>
+
+      {/* Sobre mí */}
+      <section id="sobre-mi" className="p-8 text-center">
+        <h3 className="text-3xl font-semibold mb-4">Sobre Daniel Lux O'M</h3>
+        <p className="max-w-2xl mx-auto text-lg">Asesor inmobiliario experto en los mejores desarrollos de Pachuca. Con años de experiencia ayudando a familias e inversionistas a encontrar su hogar ideal. Posicionado como el asesor número uno en la ciudad.</p>
+      </section>
+
+      {/* Desarrollos */}
+      <section id="desarrollos" className="p-8 grid md:grid-cols-2 gap-6">
+        <div className="bg-gray-800 rounded-xl p-6 shadow-lg">
+          <h4 className="text-2xl font-bold mb-2">Señeros Residencial</h4>
+          <p>Un desarrollo moderno con áreas verdes, vigilancia 24/7 y amenidades únicas para toda la familia.</p>
+          <p className="mt-2 text-gold-400">📸 Espacio para subir imágenes reales</p>
+        </div>
+        <div className="bg-gray-800 rounded-xl p-6 shadow-lg">
+          <h4 className="text-2xl font-bold mb-2">Altara Residencial</h4>
+          <p>El lujo y la comodidad se unen en Altara. Diseño contemporáneo, ubicación privilegiada y seguridad total.</p>
+          <p className="mt-2 text-gold-400">📸 Espacio para subir imágenes reales</p>
+        </div>
+      </section>
+
+      {/* Panel de administración */}
+      <section id="admin" className="p-8 text-center border-t border-gray-700">
+        <h3 className="text-3xl font-semibold mb-4">Panel de administración</h3>
+        {!isAuthenticated ? (
+          <div className="flex flex-col items-center gap-3">
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Ingresa la contraseña"
+              className="p-2 rounded text-black"
+            />
+            <button onClick={handleLogin} className="bg-gold-500 text-black px-6 py-2 rounded-xl flex items-center gap-2">
+              <LogIn /> Entrar
+            </button>
+          </div>
+        ) : (
+          <div>
+            <p className="text-lg mb-4">Bienvenido, Daniel. Aquí podrás subir tus fotos de desarrollos.</p>
+            <div className="border border-gray-600 rounded-lg p-6 bg-gray-900">
+              <p>📂 Zona para subir imágenes (pendiente de integración con backend o Firebase Storage)</p>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Contacto */}
+      <footer className="bg-gray-900 text-center py-6 mt-10">
+        <p className="text-lg mb-2">Contáctanos:</p>
+        <div className="flex justify-center gap-6">
+          <a href="https://walink.co/eb7349" target="_blank" className="flex items-center gap-2"><Phone />771 206 5036</a>
+          <span>|</span>
+          <a href="https://walink.co/eb7349" target="_blank" className="flex items-center gap-2"><Phone />771 707 1363</a>
+        </div>
+        <p className="mt-4 text-sm text-gray-500">© {new Date().getFullYear()} D'LUX Real Estate — Todos los derechos reservados</p>
+      </footer>
+    </div>
+  );
+}
